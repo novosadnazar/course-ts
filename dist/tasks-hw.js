@@ -29,8 +29,10 @@ anything = {};
 // let str: string;
 // str = some;
 // Що потрібно виправити в цьому коді, щоб він став правильним та безпечним?
-// let some: unknown;
-// some = "Text";
-// let str: string;
-// str = some;
+let some;
+some = "Text";
+let str;
+if (typeof some === "string") {
+    str = some;
+}
 //# sourceMappingURL=tasks-hw.js.map
