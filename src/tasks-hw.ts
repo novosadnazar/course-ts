@@ -17,6 +17,10 @@ let callback = (a: number): number => {
   return 100 + a;
 };
 
+// ====================
+
+
+
 // Завдання 2. JavaScript змінна може зберігати значення будь-якого типу:
 // let anything = -20;
 // anything = 'Text';
@@ -27,6 +31,9 @@ let callback = (a: number): number => {
 let anything: any = -20;
 anything = "Text";
 anything = {};
+
+// ====================
+
 
 // Завдання 3. У TypeScript тип unknown дозволяє нам зберігати будь-які значення, але ми можемо привласнити unknown змінну безпосередньо інший змінної, якщо ми впевнені у її типі. У вас є наступний код:
 // let some:unknown;
@@ -43,12 +50,19 @@ if (typeof some === "string") {
   str = some;
 }
 
+
+// ====================
+
+
 // Завдання 4. У вас є наступний JavaScript масив:
 // let person = ['Max', 21];
 
 // Як переписати його в TypeScript, використовуючи концепцію кортежів, щоб гарантувати, що перший елемент завжди буде рядком, а другий числом?
 
 let person: [string, number] = ["Max", 21];
+
+// ====================
+
 
 // Завдання 5. Як ви визначите змінну в TypeScript, яка може приймати рядок або число (union type)? І так само визначте змінну, яка може приймати тільки одне з двох рядкових значень: 'enable' або 'disable' (literal type)?
 type Id = string | number;
@@ -58,10 +72,17 @@ const userName: Id = "nazar";
 type Status = "enable" | "disable";
 const userStatus: Status = "disable";
 
+
+// ====================
+
+
 // Завдання 6. Створіть тип "Gender", використовуючи union type, який може містити значення "male", "female". Створіть змінну myGender цього типу.
 
 type Gender = "male" | "female";
 const myGender: Gender = "male";
+
+
+// ====================
 
 // Завдання 7. У вас є два об'єкти:
 // const page1 = {
