@@ -42,3 +42,101 @@ let str: string;
 if (typeof some === "string") {
   str = some;
 }
+
+// Завдання 4. У вас є наступний JavaScript масив:
+// let person = ['Max', 21];
+
+// Як переписати його в TypeScript, використовуючи концепцію кортежів, щоб гарантувати, що перший елемент завжди буде рядком, а другий числом?
+
+let person: [string, number] = ["Max", 21];
+
+// Завдання 5. Як ви визначите змінну в TypeScript, яка може приймати рядок або число (union type)? І так само визначте змінну, яка може приймати тільки одне з двох рядкових значень: 'enable' або 'disable' (literal type)?
+type Id = string | number;
+const userId: Id = 321;
+const userName: Id = "nazar";
+
+type Status = "enable" | "disable";
+const userStatus: Status = "disable";
+
+// Завдання 6. Створіть тип "Gender", використовуючи union type, який може містити значення "male", "female". Створіть змінну myGender цього типу.
+
+type Gender = "male" | "female";
+const myGender: Gender = "male";
+
+// Завдання 7. У вас є два об'єкти:
+// const page1 = {
+//   title: 'The awesome page',
+//   likes: 100,
+//   accounts: ['Max', 'Anton', 'Nikita'],
+//   status: 'open',
+//   details: {
+//     createAt: new Date('2021-01-01'),
+//     updateAt: new Date('2021-05-01'),
+//   }
+// }
+
+// const page2 = {
+//   title: 'Python or Js',
+//   likes: 5,
+//   accounts: ['Alex'],
+//   status: 'close',
+// }
+
+// Створіть новий тип даних, який підходить для цих двох об'єктів.
+
+type Pages = {
+  title: string;
+  likes: number;
+  accounts: string[];
+  status: string;
+  details?: {
+    createAt: Date;
+    updateAt: Date;
+  };
+};
+
+const page1: Pages = {
+  title: "The awesome page",
+  likes: 100,
+  accounts: ["Max", "Anton", "Nikita"],
+  status: "open",
+  details: {
+    createAt: new Date("2021-01-01"),
+    updateAt: new Date("2021-05-01"),
+  },
+};
+
+
+
+const page2: Pages = {
+  title: "Python or Js",
+  likes: 5,
+  accounts: ["Alex"],
+  status: "close",
+};
+
+// Завдання 8. У вас є перелік UserRole, який використовується для класифікації користувачів у вашому додатку. Ви хочете створити об'єкт RoleDescription, який зіставлятиме кожну роль користувача з її описом.
+// export enum UserRole {
+//   admin = 'admin',
+//   editor = 'editor',
+//   guest = 'guest',
+// }
+
+// // Замініть наступний код на версію за допомогою Record
+// const RoleDescription = {
+//   admin: 'Admin User',
+//   editor: 'Editor User',
+//   guest: 'Guest User',
+// };
+
+export enum UserRole {
+  admin = 'admin',
+  editor = 'editor',
+  guest = 'guest',
+}
+
+const RoleDescription: Record<UserRole, string> = {
+  admin: "Admin User",
+  editor: "Editor User",
+  guest: "Guest User",
+};

@@ -1,4 +1,3 @@
-"use strict";
 // Завдання 1. Є наступний JavaScript код:
 // let age = 50;
 // let name = 'Max';
@@ -35,4 +34,51 @@ let str;
 if (typeof some === "string") {
     str = some;
 }
+// Завдання 4. У вас є наступний JavaScript масив:
+// let person = ['Max', 21];
+// Як переписати його в TypeScript, використовуючи концепцію кортежів, щоб гарантувати, що перший елемент завжди буде рядком, а другий числом?
+let person = ["Max", 21];
+const userId = 321;
+const userName = "nazar";
+const userStatus = "disable";
+const myGender = "male";
+const page1 = {
+    title: "The awesome page",
+    likes: 100,
+    accounts: ["Max", "Anton", "Nikita"],
+    status: "open",
+    details: {
+        createAt: new Date("2021-01-01"),
+        updateAt: new Date("2021-05-01"),
+    },
+};
+const page2 = {
+    title: "Python or Js",
+    likes: 5,
+    accounts: ["Alex"],
+    status: "close",
+};
+// Завдання 8. У вас є перелік UserRole, який використовується для класифікації користувачів у вашому додатку. Ви хочете створити об'єкт RoleDescription, який зіставлятиме кожну роль користувача з її описом.
+// export enum UserRole {
+//   admin = 'admin',
+//   editor = 'editor',
+//   guest = 'guest',
+// }
+// // Замініть наступний код на версію за допомогою Record
+// const RoleDescription = {
+//   admin: 'Admin User',
+//   editor: 'Editor User',
+//   guest: 'Guest User',
+// };
+export var UserRole;
+(function (UserRole) {
+    UserRole["admin"] = "admin";
+    UserRole["editor"] = "editor";
+    UserRole["guest"] = "guest";
+})(UserRole || (UserRole = {}));
+const RoleDescription = {
+    admin: "Admin User",
+    editor: "Editor User",
+    guest: "Guest User",
+};
 //# sourceMappingURL=tasks-hw.js.map
