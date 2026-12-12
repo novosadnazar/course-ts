@@ -17,6 +17,15 @@ let callback = (a: number): number => {
   return 100 + a;
 };
 
+
+console.log(age);
+console.log(nam);
+console.log(toggle);
+console.log(empty);
+console.log(notInitialize);
+console.log(callback(5));
+
+
 // ====================
 
 
@@ -31,6 +40,8 @@ let callback = (a: number): number => {
 let anything: any = -20;
 anything = "Text";
 anything = {};
+console.log(anything);
+
 
 // ====================
 
@@ -49,6 +60,7 @@ let str: string;
 if (typeof some === "string") {
   str = some;
 }
+console.log(some);
 
 
 // ====================
@@ -60,6 +72,7 @@ if (typeof some === "string") {
 // Як переписати його в TypeScript, використовуючи концепцію кортежів, щоб гарантувати, що перший елемент завжди буде рядком, а другий числом?
 
 let person: [string, number] = ["Max", 21];
+console.log(person);
 
 // ====================
 
@@ -71,6 +84,11 @@ const userName: Id = "nazar";
 
 type Status = "enable" | "disable";
 const userStatus: Status = "disable";
+console.log(userId)
+console.log(userName);
+  console.log(userStatus);
+  
+  ;
 
 
 // ====================
@@ -80,6 +98,7 @@ const userStatus: Status = "disable";
 
 type Gender = "male" | "female";
 const myGender: Gender = "male";
+console.log(myGender);
 
 
 // ====================
@@ -136,6 +155,11 @@ const page2: Pages = {
   status: "close",
 };
 
+console.log(page1);
+console.log(page2);
+
+
+
 // Завдання 8. У вас є перелік UserRole, який використовується для класифікації користувачів у вашому додатку. Ви хочете створити об'єкт RoleDescription, який зіставлятиме кожну роль користувача з її описом.
 // export enum UserRole {
 //   admin = 'admin',
@@ -161,3 +185,4 @@ const RoleDescription: Record<UserRole, string> = {
   editor: "Editor User",
   guest: "Guest User",
 };
+console.log(RoleDescription);
