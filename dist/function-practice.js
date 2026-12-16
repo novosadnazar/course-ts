@@ -25,9 +25,9 @@ const books = [
 ];
 const getBooksTitles = (books) => books.map((book) => book.title);
 console.log(getBooksTitles(books));
-// TODO: зробіть параметри функції greetUser опціональним, щоб виправити помилки типізації очікується, що функцію можуть викликати з двома, одним аргументом або без аргументів функція виводить до консолі: 
-// -якщо 2 аргументи, "Welcome {{firstName}} {{lastName}}" 
-// -якщо 1 аргумент, "Welcome {{firstName}}" 
+// TODO: зробіть параметри функції greetUser опціональним, щоб виправити помилки типізації очікується, що функцію можуть викликати з двома, одним аргументом або без аргументів функція виводить до консолі:
+// -якщо 2 аргументи, "Welcome {{firstName}} {{lastName}}"
+// -якщо 1 аргумент, "Welcome {{firstName}}"
 // -якщо без аргументів, "Welcome anonymus"
 const greetUser = (firstName, lastName) => {
     if (lastName !== undefined) {
@@ -37,7 +37,7 @@ const greetUser = (firstName, lastName) => {
         console.log(`Welcome ${firstName}`);
     }
     else {
-        console.log('Welcome anonymus');
+        console.log("Welcome anonymus");
     }
 };
 console.log(greetUser("nazar novosad"));
@@ -48,4 +48,54 @@ const user = {
     age: 30,
     isAdmin: false,
 };
+//TODO типізуй масив чисел та рядків
+const numbers = [1, 2, 3];
+const tags = ["js", "ts", "node"];
+console.log(numbers);
+console.log(tags);
+// TODO типізуй функцію додавання
+function add(a, b) {
+    return a + b;
+}
+console.log(add(1, 3));
+/*
+TODO: Створити перерахування (enum) для статусу замовлення.
+TODO: Очікується: 'Pending' | 'Shipped' | 'Delivered' | 'Cancelled'.
+TODO: Створи функцію checkOrderStatus(status), яка перевіряє статус замовлення і повертає відповідне повідомлен[ня].
+TODO: Pending - 'Ваше замовлення в обробці.'
+TODO: Shipped - 'Замовлення було відправлено.'
+TODO: Delivered - 'Замовлення доставлено.'
+TODO: Cancelled - 'Замовлення було відхилено.'
+*/
+var Status;
+(function (Status) {
+    Status["Pending"] = "Pending";
+    Status["Shipped"] = "Shipped";
+    Status["Delivered"] = "Delivered";
+    Status["Cancelled"] = "Cancelled";
+})(Status || (Status = {}));
+const orderStatusMesenge = {
+    [Status.Pending]: "Ваше замовлення в обробці.",
+    [Status.Shipped]: "Замовлення було відправлено.",
+    [Status.Delivered]: "Замовлення доставлено.",
+    [Status.Cancelled]: "Замовлення було відхилено.",
+};
+function checkOrderStatus(status) {
+    return orderStatusMesenge[status];
+}
+console.log(checkOrderStatus(Status.Pending));
+console.log(checkOrderStatus(Status.Shipped));
+console.log(checkOrderStatus(Status.Delivered));
+console.log(checkOrderStatus(Status.Cancelled));
+const userA = {
+    id: 1,
+    firstName: "Ellen",
+    email: "elleng"
+};
+const userB = {
+    id: 2,
+    firstName: "Margaret",
+};
+console.log(userA);
+console.log(userB);
 //# sourceMappingURL=function-practice.js.map
