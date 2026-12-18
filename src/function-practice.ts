@@ -143,3 +143,59 @@ const userB: UserAB = {
 console.log(userA);
 console.log(userB);
 
+
+
+// TODO: функція повертає або число або помилку (union тип)
+
+function parseNumber(str: string): number | Error {
+  const num = Number(str);
+  return Number.isNaN(num) ? new Error("invalid number") : num;
+}
+
+console.log(parseNumber("qwerty")); 
+console.log(parseNumber("18"));     
+
+
+// TODO: Створити тип для результату API-запиту.
+
+type Users = {
+  id: number;
+  firstName: string;
+  lastName: string;
+};
+
+type Api = {
+  data: Users[];
+  statusCode: number;
+  error?: "Not Found";
+};
+
+
+const resultA: Api = {
+  data: [
+    {
+      id: 1,
+      firstName: "Ricky",
+      lastName: "Parcker",
+    },
+    {
+      id: 2,
+      firstName: "Lettie",
+      lastName: "Fletcher",
+    },
+    {
+      id: 3,
+      firstName: "Dylan",
+      lastName: "Gill",
+    },
+  ],
+  statusCode: 200,
+};
+
+const resultB: Api = {
+  data: [],
+  statusCode: 404,
+  error: "Not Found",
+}
+
+console.log(resultA, resultB);

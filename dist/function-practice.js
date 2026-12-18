@@ -98,4 +98,37 @@ const userB = {
 };
 console.log(userA);
 console.log(userB);
+// TODO: функція повертає або число або помилку (union тип)
+function parseNumber(str) {
+    const num = Number(str);
+    return Number.isNaN(num) ? new Error("invalid number") : num;
+}
+console.log(parseNumber("qwerty"));
+console.log(parseNumber("18"));
+const resultA = {
+    data: [
+        {
+            id: 1,
+            firstName: "Ricky",
+            lastName: "Parcker",
+        },
+        {
+            id: 2,
+            firstName: "Lettie",
+            lastName: "Fletcher",
+        },
+        {
+            id: 3,
+            firstName: "Dylan",
+            lastName: "Gill",
+        },
+    ],
+    statusCode: 200,
+};
+const resultB = {
+    data: [],
+    statusCode: 404,
+    error: "Not Found",
+};
+console.log(resultA, resultB);
 //# sourceMappingURL=function-practice.js.map
