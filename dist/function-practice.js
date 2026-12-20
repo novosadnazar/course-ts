@@ -31,16 +31,16 @@ console.log(getBooksTitles(books));
 // -якщо без аргументів, "Welcome anonymus"
 const greetUser = (firstName, lastName) => {
     if (lastName !== undefined) {
-        console.log(`Welcome ${firstName} ${lastName}`);
+        return `Welcome ${firstName} ${lastName}`;
     }
     else if (firstName !== undefined) {
-        console.log(`Welcome ${firstName}`);
+        return `Welcome ${firstName}`;
     }
     else {
-        console.log("Welcome anonymus");
+        return "Welcome anonymus";
     }
 };
-console.log(greetUser("nazar novosad"));
+console.log(greetUser("nazar", "novosad"));
 console.log(greetUser("nazar"));
 console.log(greetUser());
 const user = {
@@ -67,26 +67,26 @@ TODO: Shipped - 'Замовлення було відправлено.'
 TODO: Delivered - 'Замовлення доставлено.'
 TODO: Cancelled - 'Замовлення було відхилено.'
 */
-var Status;
-(function (Status) {
-    Status["Pending"] = "Pending";
-    Status["Shipped"] = "Shipped";
-    Status["Delivered"] = "Delivered";
-    Status["Cancelled"] = "Cancelled";
-})(Status || (Status = {}));
+var StatusType;
+(function (StatusType) {
+    StatusType["Pending"] = "Pending";
+    StatusType["Shipped"] = "Shipped";
+    StatusType["Delivered"] = "Delivered";
+    StatusType["Cancelled"] = "Cancelled";
+})(StatusType || (StatusType = {}));
 const orderStatusMesenge = {
-    [Status.Pending]: "Ваше замовлення в обробці.",
-    [Status.Shipped]: "Замовлення було відправлено.",
-    [Status.Delivered]: "Замовлення доставлено.",
-    [Status.Cancelled]: "Замовлення було відхилено.",
+    [StatusType.Pending]: "Ваше замовлення в обробці.",
+    [StatusType.Shipped]: "Замовлення було відправлено.",
+    [StatusType.Delivered]: "Замовлення доставлено.",
+    [StatusType.Cancelled]: "Замовлення було відхилено.",
 };
 function checkOrderStatus(status) {
     return orderStatusMesenge[status];
 }
-console.log(checkOrderStatus(Status.Pending));
-console.log(checkOrderStatus(Status.Shipped));
-console.log(checkOrderStatus(Status.Delivered));
-console.log(checkOrderStatus(Status.Cancelled));
+console.log(checkOrderStatus(StatusType.Pending));
+console.log(checkOrderStatus(StatusType.Shipped));
+console.log(checkOrderStatus(StatusType.Delivered));
+console.log(checkOrderStatus(StatusType.Cancelled));
 const userA = {
     id: 1,
     firstName: "Ellen",
@@ -101,7 +101,8 @@ console.log(userB);
 // TODO: функція повертає або число або помилку (union тип)
 function parseNumber(str) {
     const num = Number(str);
-    return Number.isNaN(num) ? new Error("invalid number") : num;
+    // return Number.isNaN(num) ? new Error("invalid number") : num;
+    return typeof num === "number" ? new Error("invalid number") : num;
 }
 console.log(parseNumber("qwerty"));
 console.log(parseNumber("18"));
@@ -131,4 +132,10 @@ const resultB = {
     error: "Not Found",
 };
 console.log(resultA, resultB);
+function handleEvent(event, callback) {
+    console.log("Clicked");
+}
+handleEvent("mouseover", (event, x, y) => {
+    console.log(`Mouse at ${x}, ${y}`);
+});
 //# sourceMappingURL=function-practice.js.map

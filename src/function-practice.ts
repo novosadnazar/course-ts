@@ -41,16 +41,16 @@ console.log(getBooksTitles(books));
 // -якщо 1 аргумент, "Welcome {{firstName}}"
 // -якщо без аргументів, "Welcome anonymus"
 
-const greetUser = (firstName?: string, lastName?: string): void => {
+const greetUser = (firstName?: string, lastName?: string): string => {
   if (lastName !== undefined) {
-    console.log(`Welcome ${firstName} ${lastName}`);
+    return `Welcome ${firstName} ${lastName}`;
   } else if (firstName !== undefined) {
-    console.log(`Welcome ${firstName}`);
+   return `Welcome ${firstName}`;
   } else {
-    console.log("Welcome anonymus");
+    return "Welcome anonymus";
   }
 };
-console.log(greetUser("nazar novosad"));
+console.log(greetUser("nazar", "novosad"));
 console.log(greetUser("nazar"));
 console.log(greetUser());
 
@@ -92,7 +92,7 @@ TODO: Delivered - 'Замовлення доставлено.'
 TODO: Cancelled - 'Замовлення було відхилено.'
 */
 
-enum Status {
+enum StatusType {
   Pending = "Pending",
   Shipped = "Shipped",
   Delivered = "Delivered",
@@ -100,26 +100,26 @@ enum Status {
 }
 
 interface OrderStatusMessages {
-  [Status.Pending]: string;
-  [Status.Shipped]: string;
-  [Status.Delivered]: string;
-  [Status.Cancelled]: string;
+  [StatusType.Pending]: string;
+  [StatusType.Shipped]: string;
+  [StatusType.Delivered]: string;
+  [StatusType.Cancelled]: string;
 }
 
 const orderStatusMesenge: OrderStatusMessages = {
-  [Status.Pending]: "Ваше замовлення в обробці.",
-  [Status.Shipped]: "Замовлення було відправлено.",
-  [Status.Delivered]: "Замовлення доставлено.",
-  [Status.Cancelled]: "Замовлення було відхилено.",
+  [StatusType.Pending]: "Ваше замовлення в обробці.",
+  [StatusType.Shipped]: "Замовлення було відправлено.",
+  [StatusType.Delivered]: "Замовлення доставлено.",
+  [StatusType.Cancelled]: "Замовлення було відхилено.",
 };
 
-function checkOrderStatus(status: Status): string {
+function checkOrderStatus(status: StatusType): string {
   return orderStatusMesenge[status];
 }
-console.log(checkOrderStatus(Status.Pending));
-console.log(checkOrderStatus(Status.Shipped));
-console.log(checkOrderStatus(Status.Delivered));
-console.log(checkOrderStatus(Status.Cancelled));
+console.log(checkOrderStatus(StatusType.Pending));
+console.log(checkOrderStatus(StatusType.Shipped));
+console.log(checkOrderStatus(StatusType.Delivered));
+console.log(checkOrderStatus(StatusType.Cancelled));
 
 
 // TODO: Опиши тип для користувача з необов'язковим email
@@ -149,7 +149,8 @@ console.log(userB);
 
 function parseNumber(str: string): number | Error {
   const num = Number(str);
-  return Number.isNaN(num) ? new Error("invalid number") : num;
+  // return Number.isNaN(num) ? new Error("invalid number") : num;
+  return typeof num === "number" ? new Error("invalid number") : num;
 }
 
 console.log(parseNumber("qwerty")); 
@@ -199,3 +200,19 @@ const resultB: Api = {
 }
 
 console.log(resultA, resultB);
+
+
+
+type callbackType = (event: object,  ...args: any[]) => void
+
+function handleEvent(event: string, callback: callbackType):void {
+  console.log("Clicked");
+}
+
+handleEvent("mouseover", (event, x, y ) => {
+  console.log(`Mouse at ${x}, ${y}`);
+  
+})
+
+
+
