@@ -216,3 +216,88 @@ handleEvent("mouseover", (event, x, y ) => {
 
 
 
+// TODO: Pick<Type, Keys>
+// TODO: Є тип User, створи тип UserPreview, який містить лише id i name
+
+type User2 = {
+  id: number;
+  name: string;
+  email: string;
+  age: number;
+}
+
+type UserPreview = {
+  id: number;
+  name: string
+}
+
+// TODO: Створи функцію getProperty<T,K>(obj: T, key: K), яка повертає значення властивості об'єкта за ключем
+
+function getProperty<T extends object, K extends keyof T>(obj: T, key: K){
+ return obj[key]
+  
+}
+
+console.log(getProperty({ firstName: "Joseph" }, "firstName"));
+console.log(getProperty({ title: "apple", price: 50 }, "price"));
+
+
+// TODO: Omit<Type, Keys>
+// TODO: Створи тип userWithoutEmail, в якому немає поля email.
+
+type userWithoutEmail = Omit<User2, "email">
+
+
+// TODO: Partial<Type>
+//TODO: Створи функцію updateUser, яка приймає часткові оновлення для користувача
+
+type User3 = {
+  id: number;
+  name: string;
+  email: string;
+  age: number;
+};
+
+function updateUser(user: User3, updates: Partial<User3>): User3 {
+  return {
+    ...user,
+    ...updates,
+  };
+}
+
+const useR: User3 = {
+  id: 1,
+  name: "jordan",
+  email: "jordan@gmail.com",
+  age: 29,
+}
+
+console.log(updateUser(useR, { email: "jordan@gmail.com" }));
+
+
+// TODO: Record<Keys, Type>
+// TODO: Створи тип RolePermissions, який відображає список ролей користувачів і їхні права
+
+type Role = "admin" | "user" | "guest";
+
+type PermissionsList = {
+  canEdit: boolean;
+  canDelete: boolean
+}
+
+type RolePermissions = Record<Role, PermissionsList>
+
+const roles: RolePermissions = {
+  admin: {
+    canEdit: true,
+    canDelete: true,
+  },
+  user: {
+    canEdit: true,
+    canDelete: false,
+  },
+  guest: {
+    canEdit: false,
+    canDelete: false,
+  },
+};

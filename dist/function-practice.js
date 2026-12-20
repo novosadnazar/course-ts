@@ -138,4 +138,37 @@ function handleEvent(event, callback) {
 handleEvent("mouseover", (event, x, y) => {
     console.log(`Mouse at ${x}, ${y}`);
 });
+// TODO: Створи функцію getProperty<T,K>(obj: T, key: K), яка повертає значення властивості об'єкта за ключем
+function getProperty(obj, key) {
+    return obj[key];
+}
+console.log(getProperty({ firstName: "Joseph" }, "firstName"));
+console.log(getProperty({ title: "apple", price: 50 }, "price"));
+function updateUser(user, updates) {
+    return {
+        ...user,
+        ...updates,
+    };
+}
+const useR = {
+    id: 1,
+    name: "jordan",
+    email: "jordan@gmail.com",
+    age: 29,
+};
+console.log(updateUser(useR, { email: "jordan@gmail.com" }));
+const roles = {
+    admin: {
+        canEdit: true,
+        canDelete: true,
+    },
+    user: {
+        canEdit: true,
+        canDelete: false,
+    },
+    guest: {
+        canEdit: false,
+        canDelete: false,
+    },
+};
 //# sourceMappingURL=function-practice.js.map
