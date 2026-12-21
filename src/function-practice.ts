@@ -301,3 +301,7 @@ const roles: RolePermissions = {
     canDelete: false,
   },
 };
+
+
+const qwerty = 132;
+console.log(typeof qwerty);

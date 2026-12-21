@@ -171,4 +171,6 @@ const roles = {
         canDelete: false,
     },
 };
+const qwerty = 132;
+console.log(typeof qwerty);
 //# sourceMappingURL=function-practice.js.map
