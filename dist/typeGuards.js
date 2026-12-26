@@ -22,5 +22,6 @@ if (getAccessHeroes(heroMember)) {
 const inputElEmail = document.querySelector(".email");
 const inputElPas = document.querySelector(".password");
 console.log(inputElEmail, inputElPas);
+console.log("test");
 export {};
 //# sourceMappingURL=typeGuards.js.map
