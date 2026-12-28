@@ -96,27 +96,19 @@ let aliceReadonly: Readonly<UserR> = {
 
 // aliceReadonly.name = "bob" // error
 
-
-
-
-
-
 //==========================================================================
 
 //                        ДОМАШНЄ ЗАВДАННЯ
 
 //==========================================================================
 
-
-
-
-
 // Завдання 1. Є функція getPromise(), яка повертає проміс,
 // що дозволяється в масив, що містить рядки та числа.
 //  Доповніть цю функцію, використовуючи generics,
 // щоб вона повертала правильний тип.
+type Result = Array<string | number>;
 
-function getPromise() {
+function getPromise(): Promise<Result> {
   return new Promise((resolve) => {
     resolve(["Text", 50]);
   });
@@ -125,8 +117,6 @@ function getPromise() {
 getPromise().then((data) => {
   console.log(data);
 });
-
-
 
 // Завдання 2. У вас є функція merge, яка поєднує два об'єкти.
 // Використовуйте generics, щоб вказати, що ці об'єкти можуть бути будь-якого типу.
@@ -140,18 +130,90 @@ function merge<T extends object>(objA: T, objB: T): T {
 // використовувати Pick та generics для вказівки, що поля цих об'єктів
 // належать AllType. Функція compare повинна повертати AllType.
 
-// type AllType = {
-//   name: string;
-//   position: number;
-//   color: string;
-//   weight: number;
-// };
+type AllType = {
+  name: string;
+  position: number;
+  color: string;
+  weight: number;
+};
 
-// function compare(top, bottom): AllType {
-//   return {
-//     name: top.name,
-//     color: top.color,
-//     position: bottom.position,
-//     weight: bottom.weight,
-//   };
-// }
+function compare<T extends keyof AllType, U extends keyof AllType>(
+  top: Pick<AllType, "name" | "color">,
+  bottom: Pick<AllType, "position" | "weight">,
+): AllType {
+  return {
+    name: top.name,
+    color: top.color,
+    position: bottom.position,
+    weight: bottom.weight,
+  };
+}
+
+// Завдання 4. Використовуйте generics та інтерфейси, щоб виправити помилку в наступних класах:
+interface PageProps {
+  title: string;
+}
+
+class Component<T> {
+  constructor(public props: T) {}
+}
+
+class Page extends Component<PageProps> {
+  pageInfo() {
+    console.log(this.props.title);
+  }
+}
+
+// Завдання 5. Вам потрібно реалізувати інтерфейс KeyValuePair,
+//  який описує пару ключ-значення. Використовуйте generics,
+//  щоб цей інтерфейс міг працювати з будь-якими типами ключів та значень.
+
+interface KeyValuePair<T, U> {
+  key: T;
+  value: U;
+}
+
+// Завдання 6. Ви маєте форму реєстрації користувачів. Іноді потрібно
+// попередньо заповнити форму даними користувача для оновлення його
+// профілю. Однак вам не завжди потрібно заповнити всі поля.
+// Наприклад, користувач може хотіти оновити лише свій email та пароль,
+// залишивши ім'я та прізвище без змін.
+
+// Виправте тип у аргументі функції так, щоб не було помилок типу.
+
+type UserS = {
+  name: string;
+  surname: string;
+  email: string;
+  password: string;
+};
+
+function createOrUpdateUser(initialValues: Partial<UserS>) {
+    // Оновлення користувача
+    return {...initialValues}
+}
+
+createOrUpdateUser({ email: "user@mail.com", password: "password123" });
+
+
+
+// Завдання 7. У вас є перелік UserRole, який використовується для
+// класифікації користувачів у вашому додатку. Ви хочете створити об'єкт
+// RoleDescription, який зіставлятиме кожну роль користувача з її описом.
+
+
+enum AccessRole {
+  admin = "admin",
+  editor = "editor",
+  guest = "guest",
+}
+
+
+// Замініть наступний код на версію за допомогою Record
+
+const RoleDescription: Record<AccessRole, string> = {
+  admin: "Admin User",
+  editor: "Editor User",
+  guest: "Guest User",
+};
+

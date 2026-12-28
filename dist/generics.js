@@ -39,14 +39,6 @@ let aliceReadonly = {
     age: 87,
     email: "alice@gmail.com",
 };
-// aliceReadonly.name = "bob" // error
-//==========================================================================
-//                        ДОМАШНЄ ЗАВДАННЯ
-//==========================================================================
-// Завдання 1. Є функція getPromise(), яка повертає проміс,
-// що дозволяється в масив, що містить рядки та числа.
-//  Доповніть цю функцію, використовуючи generics,
-// щоб вона повертала правильний тип.
 function getPromise() {
     return new Promise((resolve) => {
         resolve(["Text", 50]);
@@ -60,22 +52,42 @@ getPromise().then((data) => {
 function merge(objA, objB) {
     return Object.assign(objA, objB);
 }
-// Завдання 3. У вас є тип AllType. Існує функція compare, яка приймає два
-// об'єкти. Ці об'єкти містять поля AllType. Ваше завдання –
-// використовувати Pick та generics для вказівки, що поля цих об'єктів
-// належать AllType. Функція compare повинна повертати AllType.
-// type AllType = {
-//   name: string;
-//   position: number;
-//   color: string;
-//   weight: number;
-// };
-// function compare(top, bottom): AllType {
-//   return {
-//     name: top.name,
-//     color: top.color,
-//     position: bottom.position,
-//     weight: bottom.weight,
-//   };
-// }
+function compare(top, bottom) {
+    return {
+        name: top.name,
+        color: top.color,
+        position: bottom.position,
+        weight: bottom.weight,
+    };
+}
+class Component {
+    constructor(props) {
+        this.props = props;
+    }
+}
+class Page extends Component {
+    pageInfo() {
+        console.log(this.props.title);
+    }
+}
+function createOrUpdateUser(initialValues) {
+    // Оновлення користувача
+    return { ...initialValues };
+}
+createOrUpdateUser({ email: "user@mail.com", password: "password123" });
+// Завдання 7. У вас є перелік UserRole, який використовується для
+// класифікації користувачів у вашому додатку. Ви хочете створити об'єкт
+// RoleDescription, який зіставлятиме кожну роль користувача з її описом.
+var AccessRole;
+(function (AccessRole) {
+    AccessRole["admin"] = "admin";
+    AccessRole["editor"] = "editor";
+    AccessRole["guest"] = "guest";
+})(AccessRole || (AccessRole = {}));
+// Замініть наступний код на версію за допомогою Record
+const RoleDescription = {
+    admin: "Admin User",
+    editor: "Editor User",
+    guest: "Guest User",
+};
 //# sourceMappingURL=generics.js.map
